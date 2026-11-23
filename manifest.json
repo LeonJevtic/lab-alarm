@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Lab-Alarm für AWS Academy",
+  "version": "1.0.0",
+  "description": "Schickt eine Desktop-Benachrichtigung, sobald dein Learner Lab in der AWS Academy bereit ist. Inoffiziell, nicht mit Amazon Web Services oder Vocareum verbunden.",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": ["notifications", "storage"],
+  "background": {
+    "scripts": ["common.js", "background.js"]
+  },
+  "action": {
+    "default_title": "Lab-Alarm",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg",
+    "default_area": "navbar"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.vocareum.com/*"],
+      "js": ["common.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "lab-alarm@jevtic.dev",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

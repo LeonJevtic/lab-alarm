@@ -1,0 +1,235 @@
+/* Same palette as the sibling extension Video Turbo. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --surface: #f3f6ef;
+  --text: #151a12;
+  --muted: #5c6656;
+  --border: #d6dfcf;
+  --accent: #4d7c0f;
+  --accent-ink: #ffffff;
+  --track-off: #9aa594;
+  --led-ready: var(--accent);
+  --led-starting: #d97706;
+  --led-stopped: #dc2626;
+  --led-none: #9aa594;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121412;
+    --surface: #1d211d;
+    --text: #f1f5ee;
+    --muted: #9aa594;
+    --border: #2f362e;
+    --accent: #c6f432;
+    --accent-ink: #121412;
+    --track-off: #434b42;
+    --led-starting: #fbbf24;
+    --led-stopped: #f87171;
+    --led-none: #434b42;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  width: 320px;
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h1 .for {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 400;
+}
+
+main {
+  padding: 14px;
+}
+
+/* Lab status card */
+.lab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lab:disabled { cursor: default; }
+.lab:not(:disabled):hover { border-color: var(--accent); }
+
+.led {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--led-none);
+}
+
+.lab[data-state="ready"] .led {
+  background: var(--led-ready);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--led-ready) 25%, transparent);
+}
+
+.lab[data-state="starting"] .led {
+  background: var(--led-starting);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.lab[data-state="stopped"] .led { background: var(--led-stopped); }
+
+@keyframes pulse {
+  50% { opacity: 0.35; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab[data-state="starting"] .led { animation: none; }
+}
+
+.lab-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lab-text strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#lab-detail {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.mode {
+  margin: 12px 0;
+  color: var(--muted);
+}
+
+.off .mode { color: var(--text); font-weight: 600; }
+
+.test {
+  width: 100%;
+  padding: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.test:hover { border-color: var(--accent); }
+.test:disabled { opacity: 0.6; cursor: default; }
+
+.test-result {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer {
+  padding: 10px 14px 12px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+footer p { margin: 0; }
+
+footer .disclaimer {
+  margin-top: 6px;
+  font-size: 10.5px;
+  opacity: 0.85;
+}
+
+button:focus-visible,
+input:focus-visible + .track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Toggle switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+  cursor: pointer;
+}
+
+.switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--track-off);
+  transition: background 0.15s;
+  pointer-events: none;
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.switch input:checked + .track { background: var(--accent); }
+.switch input:checked + .track::after { transform: translateX(16px); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

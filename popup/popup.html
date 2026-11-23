@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Lab-Alarm</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon.svg" alt="" width="24" height="24">
+    <h1>Lab-Alarm <span class="for">für AWS Academy</span></h1>
+    <label class="switch">
+      <input type="checkbox" id="enabled">
+      <span class="track" aria-hidden="true"></span>
+      <span class="sr-only">Benachrichtigungen</span>
+    </label>
+  </header>
+
+  <main>
+    <button type="button" id="lab" class="lab" data-state="none" disabled>
+      <span class="led" aria-hidden="true"></span>
+      <span class="lab-text">
+        <strong id="lab-title">Suche Learner Lab …</strong>
+        <span id="lab-detail"></span>
+      </span>
+    </button>
+
+    <p id="mode" class="mode"></p>
+
+    <button type="button" id="test" class="test">Test-Benachrichtigung senden</button>
+    <p id="test-result" class="test-result" role="status"></p>
+  </main>
+
+  <footer>
+    <p>Der Lab-Tab muss offen bleiben, darf aber im Hintergrund liegen.
+    Kommt beim Test nichts? In Windows unter Einstellungen → System → Benachrichtigungen
+    Firefox erlauben und „Nicht stören“ ausschalten.</p>
+    <p class="disclaimer">Inoffiziell, nicht mit Amazon Web Services oder Vocareum verbunden.</p>
+  </footer>
+
+  <script src="../common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

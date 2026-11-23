@@ -1,0 +1,37 @@
+{
+  "name": "lab-alarm",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox extension: a desktop notification as soon as the AWS Academy Learner Lab is ready. Unofficial, not affiliated with Amazon Web Services or Vocareum.",
+  "keywords": [
+    "firefox",
+    "firefox-extension",
+    "webextension",
+    "manifest-v3",
+    "notifications",
+    "aws-academy",
+    "learner-lab"
+  ],
+  "author": "LeonJevtic",
+  "license": "MIT",
+  "homepage": "https://github.com/LeonJevtic/lab-alarm#readme",
+  "bugs": {
+    "url": "https://github.com/LeonJevtic/lab-alarm/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LeonJevtic/lab-alarm.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/unit.test.js",
+    "test:e2e": "python test/e2e/run_e2e.py",
+    "test:popup": "python test/e2e/popup_shots.py",
+    "lint": "npx --yes web-ext@10.8.0 lint",
+    "build": "npx --yes web-ext@10.8.0 build",
+    "check": "npm test && npm run lint -- --warnings-as-errors",
+    "screenshots": "python docs/screenshots/render.py"
+  }
+}

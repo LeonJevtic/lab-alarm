@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Workbench (mock)</title>
+  <style>
+    .led { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-left: 4px; }
+    .led-red { background: red; } .led-yellow { background: gold; } .led-green { background: limegreen; }
+    .hidden-1 { display: none; }
+  </style>
+</head>
+<body>
+  <!-- Minimal stand-in for the workbench toolbar: the AWS button (#vmBtn) and its light (#vmstatus)
+       use the same ids, classes and attributes as the real page, the states are driven by the script below. -->
+  <div id="toolbar">
+    <span data-indx="" id="vmBtn" title="AWS" aria-label="AWS" class="vmp-idebutton-left" tabindex="0" role="button"><i id="vmspinbox" class="icon-spin icon-spinner hidden-1"></i>AWS<i id="vmstatus" class="led led-red" role="status" aria-label="AWS Status: Stopped" title="AWS Status: Stopped"></i></span>
+    <a id="launchclabsbtn" href="#" onclick="return false">Start Lab</a>
+    <a id="stopclabsbtn" href="#" onclick="return false">End Lab</a>
+  </div>
+  <iframe id="readme" src="readme.html" width="600" height="120"></iframe>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const scenario = params.get('scenario') || 'start';
+    const delay = Number(params.get('delay') || 20) * 1000;
+    window.__visibility = [];
+    document.addEventListener('visibilitychange', () => window.__visibility.push(document.visibilityState));
+
+    const LABELS = { red: 'AWS Status: Stopped', yellow: 'AWS Status: In Creation', green: 'AWS Status: Ready' };
+
+    // Same element, attributes changed (how most pages do it).
+    function setLed(color) {
+      const led = document.getElementById('vmstatus');
+      led.className = 'led led-' + color;
+      led.setAttribute('aria-label', LABELS[color]);
+      led.setAttribute('title', LABELS[color]);
+      document.getElementById('vmspinbox').className = color === 'yellow' ? 'icon-spin icon-spinner' : 'icon-spin icon-spinner hidden-1';
+      window.__led = color;
+    }
+
+    // Whole button re-rendered (element identity changes).
+    function rerender(color) {
+      document.getElementById('vmBtn').outerHTML =
+        '<span id="vmBtn" title="AWS" aria-label="AWS" class="vmp-idebutton-left" tabindex="0" role="button">' +
+        '<i id="vmspinbox" class="icon-spin icon-spinner' + (color === 'yellow' ? '' : ' hidden-1') + '"></i>AWS' +
+        '<i id="vmstatus" class="led led-' + color + '" role="status" aria-label="' + LABELS[color] + '" title="' + LABELS[color] + '"></i></span>';
+      window.__led = color;
+    }
+
+    const apply = scenario === 'replace' ? rerender : setLed;
+
+    if (scenario === 'resume') {
+      // The lab start survives a reload of the page (state kept by the "server", here sessionStorage).
+      const startedAt = Number(sessionStorage.getItem('mockStartAt'));
+      if (startedAt) {
+        setTimeout(() => apply('yellow'), 500); // red default for a moment after the reload
+        setTimeout(() => apply('green'), Math.max(600, startedAt + delay - Date.now()));
+      } else {
+        document.getElementById('launchclabsbtn').addEventListener('click', () => {
+          sessionStorage.setItem('mockStartAt', String(Date.now()));
+          setTimeout(() => apply('yellow'), 300);
+        });
+      }
+    } else if (scenario === 'running') {
+      // Reload while the lab already runs: red default for a moment, then the real status.
+      setTimeout(() => apply('green'), 1000);
+    } else if (scenario === 'auto') {
+      // Lab comes up without a click being seen (e.g. page-load start), no yellow phase.
+      setTimeout(() => apply('green'), delay);
+    } else if (params.get('startbtn') === 'span') {
+      const span = document.createElement('span');
+      span.id = 'startspan';
+      span.setAttribute('role', 'button');
+      span.tabIndex = 0;
+      span.textContent = 'Start Lab';
+      document.getElementById('launchclabsbtn').replaceWith(span);
+      span.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter') return;
+        setTimeout(() => apply('yellow'), 300);
+        setTimeout(() => apply('green'), delay);
+      });
+    } else {
+      document.getElementById('launchclabsbtn').addEventListener('click', () => {
+        setTimeout(() => apply('yellow'), 300);
+        setTimeout(() => apply('green'), delay);
+      });
+    }
+  </script>
+</body>
+</html>

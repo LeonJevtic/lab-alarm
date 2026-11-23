@@ -1,0 +1,33 @@
+# Build output (npm run build)
+/web-ext-artifacts/
+*.xpi
+
+# web-ext sign (AMO upload state)
+.amo-upload-uuid
+.web-extension-id
+
+# Output of the Firefox tests and popup screenshots
+/test/e2e/build/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Node (the project has no dependencies; just in case)
+node_modules/
+
+# Logs (npm, geckodriver)
+*.log
+
+# Local configuration and secrets
+.env
+.env.*
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

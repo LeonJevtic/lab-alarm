@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Lab-Alarm – Listing-Screenshot</title>
+  <!--
+    Source of the addons.mozilla.org screenshots (1280×800). Rendered by render.py, which serves
+    this page next to a copy of the real popup (popup/harness.html, same HTML/CSS/JS as the
+    extension, browser API stubbed). ?shot=1|2|3 picks the scene. The lab page is a neutral
+    reconstruction, not a screenshot of the real site.
+  -->
+  <style>
+    :root {
+      --bg: #121412;
+      --surface: #1d211d;
+      --border: #2f362e;
+      --text: #f1f5ee;
+      --muted: #9aa594;
+      --accent: #c6f432;
+      --ink: #121412;
+      --amber: #fbbf24;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      width: 1280px;
+      height: 800px;
+      overflow: hidden;
+      position: relative;
+      background:
+        radial-gradient(900px 600px at 100% 100%, rgba(198, 244, 50, 0.07), transparent 60%),
+        linear-gradient(160deg, #161916 0%, #101210 60%, #121512 100%);
+      color: var(--text);
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    }
+
+    /* ---------- left column ---------- */
+    .copy {
+      position: absolute;
+      left: 64px;
+      top: 0;
+      bottom: 0;
+      width: 470px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 34px; }
+    .brand img { width: 46px; height: 46px; border-radius: 10px; }
+    .brand strong { display: block; font-size: 22px; font-weight: 700; line-height: 1.15; }
+    .brand span { display: block; color: var(--muted); font-size: 15px; }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+
+    .lead { margin: 0 0 30px; color: var(--muted); font-size: 19px; line-height: 1.45; }
+
+    ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+    li { display: flex; align-items: center; gap: 12px; font-size: 17px; }
+    li::before {
+      content: "";
+      flex: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.2 3.2L16 8' fill='none' stroke='%23121412' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/22px no-repeat;
+    }
+
+    .disclaimer {
+      position: absolute;
+      left: 64px;
+      bottom: 26px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    /* ---------- browser frame (neutral) ---------- */
+    .frame {
+      position: absolute;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #0e100e;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .tabs { display: flex; gap: 6px; align-items: flex-end; height: 40px; padding: 0 14px; background: #0e100e; }
+    .dots { display: flex; gap: 8px; margin-right: 10px; align-self: center; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; background: #333a32; }
+    .tab {
+      display: flex; align-items: center; gap: 8px;
+      height: 32px; padding: 0 16px;
+      border-radius: 9px 9px 0 0;
+      color: var(--muted); font-size: 13.5px;
+    }
+    .tab.active { background: var(--surface); color: var(--text); }
+    .tab .fav { width: 12px; height: 12px; border-radius: 3px; background: #4a5248; }
+
+    .toolbar {
+      display: flex; align-items: center; gap: 12px;
+      height: 48px; padding: 0 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .address {
+      flex: 1; height: 30px; padding: 0 14px;
+      display: flex; align-items: center;
+      border-radius: 15px; background: #121512;
+      color: var(--muted); font-size: 13.5px;
+    }
+    .tool { width: 24px; height: 24px; border-radius: 6px; background: #2b312a; }
+
+    /* The extension's toolbar button with its badge, drawn like Firefox draws badges. */
+    .ext { position: relative; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; }
+    .ext.highlight { background: rgba(198, 244, 50, 0.12); box-shadow: 0 0 0 2px rgba(198, 244, 50, 0.55); }
+    .ext img { width: 24px; height: 24px; border-radius: 5px; }
+    .badge {
+      position: absolute; right: -4px; bottom: -3px;
+      min-width: 18px; height: 15px; padding: 0 4px;
+      border-radius: 4px;
+      font: 700 11.5px/15px "Segoe UI", system-ui, sans-serif;
+      text-align: center;
+    }
+    .badge.starting { background: var(--amber); color: var(--ink); }
+    .badge.ready { background: var(--accent); color: var(--ink); }
+
+    /* ---------- neutral lab page reconstruction ---------- */
+    .labpage { background: #e9ece5; height: 100%; color: #20251f; }
+    .labbar {
+      display: flex; align-items: center; gap: 10px;
+      height: 46px; padding: 0 16px;
+      background: #3a403a; color: #eef1ea; font-size: 14px;
+    }
+    .labbar .btn { padding: 6px 14px; border-radius: 6px; background: #50574f; }
+    .labbar .btn.pressed { background: #697168; box-shadow: inset 0 0 0 2px #8b9489; }
+    .labbar .spacer { flex: 1; }
+    .light { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 6px; background: #50574f; }
+    .light i { width: 13px; height: 13px; border-radius: 50%; }
+    .light .amber { background: var(--amber); box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.3); }
+    .labbody { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; padding: 22px; }
+    .doc h3 { margin: 0 0 14px; font-size: 16px; }
+    .doc b { display: block; height: 10px; margin: 0 0 12px; border-radius: 5px; background: #c9cfc4; }
+    .term { border-radius: 8px; background: #1a1d1a; padding: 14px 16px; height: 250px; font: 13px/1.7 Consolas, monospace; color: #b8c2b2; }
+    .term .cursor { display: inline-block; width: 8px; height: 15px; vertical-align: -2px; background: #b8c2b2; }
+    .caption { position: absolute; color: var(--muted); font-size: 16px; }
+
+    /* ---------- notes page (shot 2) ---------- */
+    .notes { background: #f4f5f1; height: 100%; padding: 34px 40px; color: #20251f; }
+    .notes h3 { margin: 0 0 18px; font-size: 22px; }
+    .notes b { display: block; height: 11px; margin: 0 0 14px; border-radius: 6px; background: #d3d8ce; }
+
+    /* ---------- system notification (neutral reconstruction of a desktop toast) ---------- */
+    .toast {
+      position: absolute;
+      width: 430px;
+      padding: 14px 16px 18px;
+      border: 1px solid #3b3f3b;
+      border-radius: 10px;
+      background: #262826;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      color: #f2f3f1;
+    }
+    .toast-head { display: flex; justify-content: space-between; color: #b9bdb7; font-size: 13px; margin-bottom: 12px; }
+    .toast-main { display: flex; gap: 14px; }
+    .toast-main img { width: 52px; height: 52px; border-radius: 10px; flex: none; }
+    .toast-main strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    .toast-main p { margin: 0; color: #d7dad5; font-size: 14.5px; line-height: 1.45; }
+
+    /* ---------- the real popup in a panel ---------- */
+    .panel {
+      position: absolute;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+    .panel iframe { position: absolute; left: 0; top: 0; border: 0; width: 320px; transform-origin: 0 0; }
+
+    .strip {
+      position: absolute;
+      display: flex; align-items: center; justify-content: flex-end; gap: 12px;
+      height: 50px; padding: 0 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+
+    .scene { display: none; }
+    body[data-shot="1"] .s1, body[data-shot="2"] .s2, body[data-shot="3"] .s3 { display: block; }
+  </style>
+</head>
+<body>
+  <!-- ======================= Shot 1: Start Lab, badge "…" ======================= -->
+  <div class="scene s1">
+    <div class="copy">
+      <div class="brand"><img src="icon-128.png" alt=""><div><strong>Lab-Alarm</strong><span>für AWS Academy</span></div></div>
+      <h1>Start Lab drücken,<br><em>weiterarbeiten</em></h1>
+      <p class="lead">Das Learner Lab braucht oft ein paar Minuten. Lab&#8209;Alarm behält die AWS&#8209;Anzeige im Blick, während du etwas anderes machst.</p>
+      <ul>
+        <li>Der Lab-Tab darf im Hintergrund liegen</li>
+        <li>„…“ am Symbol, solange das Lab startet</li>
+        <li>Keine Meldung, wenn du ein laufendes Lab neu lädst</li>
+      </ul>
+    </div>
+
+    <div class="frame" style="left: 566px; top: 118px; width: 650px; height: 470px;">
+      <div class="tabs">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="tab active"><span class="fav"></span>Lab</div>
+        <div class="tab"><span class="fav"></span>Notizen</div>
+      </div>
+      <div class="toolbar">
+        <div class="address">Lab-Seite</div>
+        <div class="tool"></div>
+        <div class="ext highlight"><img src="icon-128.png" alt=""><span class="badge starting">…</span></div>
+      </div>
+      <div class="labpage">
+        <div class="labbar">
+          <span class="light">AWS <i class="amber"></i></span>
+          <span class="btn pressed">Start Lab</span>
+          <span class="btn">End Lab</span>
+        </div>
+        <div class="labbody">
+          <div class="doc"><h3>Anleitung</h3><b style="width: 92%"></b><b style="width: 80%"></b><b style="width: 86%"></b><b style="width: 64%"></b><b style="width: 75%"></b></div>
+          <div class="term">$ <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="caption" style="left: 566px; top: 598px;">Lab-Seite: vereinfachte Nachbildung</div>
+
+    <!-- The real popup in the "starting" state, opened from the toolbar button. -->
+    <div class="panel" data-scale="1.12" data-right="1230" style="top: 214px;">
+      <iframe src="popup/harness.html?state=starting&amp;enabled=1" title="Pop-up"></iframe>
+    </div>
+
+    <div class="disclaimer">Inoffiziell, nicht mit Amazon Web Services oder Vocareum verbunden.</div>
+  </div>
+
+  <!-- ======================= Shot 2: notification, badge "✓" ======================= -->
+  <div class="scene s2">
+    <div class="copy">
+      <div class="brand"><img src="icon-128.png" alt=""><div><strong>Lab-Alarm</strong><span>für AWS Academy</span></div></div>
+      <h1>Grün im Lab,<br><em>Meldung am Desktop</em></h1>
+      <p class="lead">Wird die AWS&#8209;Anzeige grün, meldet sich Firefox mit einer Desktop&#8209;Benachrichtigung. Ein Klick darauf bringt dich zurück zum Lab.</p>
+      <ul>
+        <li>Mit der Dauer des Starts, wenn sie bekannt ist</li>
+        <li>Eine Meldung, auch bei mehreren Lab-Tabs</li>
+        <li>„✓“ am Symbol, wenn das Lab bereit ist</li>
+      </ul>
+    </div>
+
+    <div class="frame" style="left: 566px; top: 92px; width: 650px; height: 470px;">
+      <div class="tabs">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="tab"><span class="fav"></span>Lab</div>
+        <div class="tab active"><span class="fav"></span>Notizen</div>
+      </div>
+      <div class="toolbar">
+        <div class="address">Notizen</div>
+        <div class="tool"></div>
+        <div class="ext highlight"><img src="icon-128.png" alt=""><span class="badge ready">✓</span></div>
+      </div>
+      <div class="notes">
+        <h3>Notizen</h3>
+        <b style="width: 88%"></b><b style="width: 94%"></b><b style="width: 70%"></b><b style="width: 82%"></b><b style="width: 58%"></b>
+      </div>
+    </div>
+
+    <!-- Text exactly as background.js builds it. -->
+    <div class="toast" style="left: 748px; top: 470px;">
+      <div class="toast-head"><span>Firefox</span><span>✕</span></div>
+      <div class="toast-main">
+        <img src="icon-128.png" alt="">
+        <div>
+          <strong>Dein Lab ist bereit</strong>
+          <p>Die AWS-Anzeige ist grün, du kannst loslegen.<br>Der Start hat 2 min 41 s gedauert.<br>Klicken, um zum Lab zu wechseln.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer">Inoffiziell, nicht mit Amazon Web Services oder Vocareum verbunden.</div>
+  </div>
+
+  <!-- ======================= Shot 3: the popup ======================= -->
+  <div class="scene s3">
+    <div class="copy">
+      <div class="brand"><img src="icon-128.png" alt=""><div><strong>Lab-Alarm</strong><span>für AWS Academy</span></div></div>
+      <h1>Status und Test<br><em>im Pop-up</em></h1>
+      <p class="lead">Im Pop&#8209;up siehst du, ob dein Lab startet oder bereit ist. Ein Klick auf den Status bringt dich direkt zum Lab&#8209;Tab.</p>
+      <ul>
+        <li>Test-Benachrichtigung mit einem Klick</li>
+        <li>Benachrichtigungen ein- und ausschalten</li>
+        <li>Sammelt keine Daten, MIT-Lizenz</li>
+      </ul>
+    </div>
+
+    <div class="strip" style="left: 744px; top: 40px; width: 472px;">
+      <div class="tool"></div>
+      <div class="tool"></div>
+      <div class="ext highlight"><img src="icon-128.png" alt=""><span class="badge ready">✓</span></div>
+    </div>
+    <div class="panel" data-scale="1.48" style="left: 744px; top: 102px;">
+      <iframe src="popup/harness.html?state=ready&amp;enabled=1&amp;test=1" title="Pop-up"></iframe>
+    </div>
+
+    <div class="disclaimer">Inoffiziell, nicht mit Amazon Web Services oder Vocareum verbunden.</div>
+  </div>
+
+  <script>
+    const shot = new URLSearchParams(location.search).get('shot') || '1';
+    document.body.dataset.shot = shot;
+
+    // Scale each real 320 px popup for the listing image and size its panel to the content.
+    // data-right anchors a panel's right edge (under the toolbar button) instead of its left.
+    for (const panel of document.querySelectorAll('.panel')) {
+      const frame = panel.querySelector('iframe');
+      const scale = Number(panel.dataset.scale) || 1;
+      const fit = () => {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        const height = doc.documentElement.scrollHeight;
+        frame.style.height = `${height}px`;
+        frame.style.transform = `scale(${scale})`;
+        panel.style.width = `${320 * scale}px`;
+        panel.style.height = `${height * scale}px`;
+        if (panel.dataset.right) panel.style.left = `${Number(panel.dataset.right) - 320 * scale}px`;
+      };
+      frame.addEventListener('load', () => {
+        fit();
+        setTimeout(fit, 400);
+        setTimeout(fit, 1200);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+name: Idee
+description: Vorschlag für eine neue Funktion oder eine Verbesserung
+title: "Idee: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Worum geht es?
+      description: Welches Problem hast du beim Warten auf das Learner Lab oder mit der Erweiterung?
+    validations:
+      required: true
+  - type: textarea
+    id: vorschlag
+    attributes:
+      label: Vorschlag
+      description: Wie könnte es aussehen? Skizzen und Screenshots sind willkommen.
+    validations:
+      required: true
+  - type: dropdown
+    id: bereich
+    attributes:
+      label: Bereich
+      multiple: true
+      options:
+        - Erkennung des Lab-Status
+        - Benachrichtigung
+        - Pop-up
+        - Symbol in der Symbolleiste
+        - Sprache und Texte
+        - Dokumentation
+        - Etwas anderes
+  - type: markdown
+    attributes:
+      value: |
+        Lab-Alarm bleibt bewusst klein: keine Netzwerkanfragen, keine Datensammlung und nur die Berechtigungen, die es wirklich braucht. Ideen, die daran etwas ändern würden, brauchen einen sehr guten Grund.

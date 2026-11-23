@@ -1,0 +1,94 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Unit tests (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # Oldest maintained LTS (the minimum in "engines" in package.json) and the current Active LTS.
+        node: ['22', '26']
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ matrix.node }}
+          # No dependencies, no lockfile: nothing to cache.
+          package-manager-cache: false
+      - name: Unit tests
+        run: npm test
+
+  lint:
+    name: web-ext lint and package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      # The web-ext version is pinned once, in the scripts of package.json.
+      - name: web-ext lint (warnings count as errors)
+        run: npm run lint -- --warnings-as-errors
+      - name: Build the package
+        run: npm run build
+      - name: Package holds only the extension and LICENSE
+        run: |
+          unzip -Z1 web-ext-artifacts/lab-alarm-*.zip | grep -v '/$' | LC_ALL=C sort > "$RUNNER_TEMP/actual.txt"
+          LC_ALL=C sort > "$RUNNER_TEMP/expected.txt" <<'LIST'
+          LICENSE
+          background.js
+          common.js
+          content.js
+          icons/icon-128.png
+          icons/icon.svg
+          manifest.json
+          popup/popup.css
+          popup/popup.html
+          popup/popup.js
+          LIST
+          diff -u "$RUNNER_TEMP/expected.txt" "$RUNNER_TEMP/actual.txt"
+
+  firefox:
+    name: Firefox tests (headless)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install Selenium (pinned)
+        run: python -m pip install -r test/e2e/requirements.txt
+      # Firefox and geckodriver come preinstalled on the runner image.
+      - name: Firefox and geckodriver versions
+        run: |
+          firefox --version
+          geckodriver --version
+      # The runner has no desktop notification service. The tests check the arguments of
+      # notifications.create, which Firefox resolves without one (see test/e2e/run_e2e.py).
+      - name: End-to-end tests with a mock workbench
+        run: python test/e2e/run_e2e.py
+      - name: Popup in every state, light and dark
+        run: python test/e2e/popup_shots.py

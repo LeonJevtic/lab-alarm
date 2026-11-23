@@ -1,0 +1,88 @@
+name: Fehler
+description: Keine oder eine falsche Benachrichtigung, falscher Status im Pop-up oder ein anderer Fehler
+title: "Fehler: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke für die Meldung! Bitte vorher kurz die [Fehlersuche](https://github.com/LeonJevtic/lab-alarm#fehlersuche) ansehen.
+
+        **Keine persönlichen Daten:** keine Learner-ID, keine Kurs- oder Schulnamen, keine Zugangsdaten und keine gespeicherten Seiten aus der AWS Academy. Sicherheitsprobleme bitte vertraulich melden, siehe [SECURITY.md](https://github.com/LeonJevtic/lab-alarm/blob/main/SECURITY.md).
+  - type: dropdown
+    id: art
+    attributes:
+      label: Was stimmt nicht?
+      options:
+        - Keine Benachrichtigung, obwohl das Lab bereit ist
+        - Benachrichtigung, obwohl kein Lab gestartet wurde
+        - Test-Benachrichtigung kommt nicht an
+        - Pop-up zeigt „Kein Learner Lab offen“ oder einen falschen Status
+        - Symbol in der Symbolleiste („…“, „✓“) stimmt nicht
+        - Etwas anderes
+    validations:
+      required: true
+  - type: textarea
+    id: schritte
+    attributes:
+      label: Schritte zum Nachstellen
+      description: Was hast du gemacht? Zum Beispiel Lab geöffnet, Start Lab gedrückt, Tab gewechselt, Seite neu geladen.
+      placeholder: |
+        1. Learner Lab geöffnet, die AWS-Anzeige war rot
+        2. Start Lab gedrückt und in einen anderen Tab gewechselt
+        3. Nach etwa 3 Minuten war die Anzeige grün, aber es kam keine Meldung
+    validations:
+      required: true
+  - type: textarea
+    id: erwartet
+    attributes:
+      label: Was hättest du erwartet?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version von Lab-Alarm
+      description: Steht unter about:addons bei Lab-Alarm.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: firefox
+    attributes:
+      label: Firefox-Version
+      description: Menü → Hilfe → Über Firefox
+      placeholder: "160.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Betriebssystem
+      options:
+        - Windows
+        - macOS
+        - Linux
+        - Anderes
+    validations:
+      required: true
+  - type: textarea
+    id: anzeige
+    attributes:
+      label: HTML der AWS-Anzeige (optional)
+      description: |
+        Hilft, wenn sich die Lab-Seite geändert hat: Rechtsklick auf die AWS-Anzeige → Untersuchen, dann das Element `<i id="vmstatus" …>` kopieren (Rechtsklick → Kopieren → Äußeres HTML). Nur dieses eine Element.
+      render: html
+  - type: textarea
+    id: konsole
+    attributes:
+      label: Fehlermeldungen (optional)
+      description: about:debugging#/runtime/this-firefox → Lab-Alarm → Untersuchen → Konsole. Nur Zeilen mit „[Lab-Alarm]“ oder Fehlern der Erweiterung.
+      render: text
+  - type: checkboxes
+    id: datenschutz
+    attributes:
+      label: Datenschutz
+      options:
+        - label: Meine Meldung enthält keine persönlichen Daten und keine Inhalte aus meinem AWS-Academy-Konto.
+          required: true

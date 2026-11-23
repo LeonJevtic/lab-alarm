@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Sicherheitsproblem melden
+    url: https://github.com/LeonJevtic/lab-alarm/blob/main/SECURITY.md
+    about: Bitte nicht als öffentliches Issue, sondern vertraulich per E-Mail melden.
+  - name: Fehlersuche
+    url: https://github.com/LeonJevtic/lab-alarm#fehlersuche
+    about: Die häufigsten Probleme (keine Benachrichtigung, kein Lab gefunden) und ihre Lösung.
